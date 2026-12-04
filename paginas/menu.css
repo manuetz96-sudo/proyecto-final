@@ -24,6 +24,8 @@
     overflow: hidden;
     box-shadow: 0 5px 12px #00000015;
     transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
 .producto:hover {
@@ -52,6 +54,7 @@
     color: #e94e0e;
     font-size: 25px;
     font-weight: bold;
+    margin-top: auto;
 }
 
 @media (max-width: 768px) {
