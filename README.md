@@ -16,8 +16,7 @@ A través de la página web, los visitantes podrán:
 
 El objetivo principal es crear una página web organizada, visualmente atractiva y adaptable a diferentes dispositivos, utilizando una identidad gráfica basada en los colores rojo y crema.
 
-## 🍟 Idea del proyecto
-Página web de **El Garaje**, un negocio que vende hamburguesas y papas. Incluye página de inicio, menú con precios, sección Nosotros y contacto para pedidos.
+
 
 ## 👨‍🍳 Integrantes
 - Natalia Marín (líder) – [@marinvargasnatalia3-cmd](https://github.com/marinvargasnatalia3-cmd)
