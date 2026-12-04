@@ -1,6 +1,20 @@
 # 🍔 El Garaje – Proyecto final
 
 > **Hamburguesas y papas · Est. 2020** 🍟
+## 🍟 Descripción del proyecto
+
+**El Garaje** es un negocio dedicado a la venta de hamburguesas y papas, que busca ofrecer a sus clientes una experiencia sencilla y atractiva para conocer sus productos y realizar pedidos.
+
+Este proyecto consiste en el desarrollo de un sitio web que representa la identidad del negocio y facilita el acceso a su información.
+
+A través de la página web, los visitantes podrán:
+
+- Conocer el negocio y su propuesta gastronómica.
+- Explorar el menú de hamburguesas y papas con sus respectivos precios.
+- Consultar información sobre el establecimiento.
+- Encontrar los medios de contacto para realizar pedidos.
+
+El objetivo principal es crear una página web organizada, visualmente atractiva y adaptable a diferentes dispositivos, utilizando una identidad gráfica basada en los colores rojo y crema.
 
 ## 🍟 Idea del proyecto
 Página web de **El Garaje**, un negocio que vende hamburguesas y papas. Incluye página de inicio, menú con precios, sección Nosotros y contacto para pedidos.
