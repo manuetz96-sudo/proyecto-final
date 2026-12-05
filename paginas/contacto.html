@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | El Garaje</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../estilos.css">
+
+    <style>
+        /* Solo estilos del contenido de esta página.
+           Las variables llevan prefijo --gj- para no chocar con estilos.css */
+        :root {
+            --gj-rojo: #f52a00;
+            --gj-rojo-oscuro: #c41f00;
+            --gj-naranja: #f26b21;
+            --gj-crema-clara: #fff8e8;
+            --gj-cafe: #3a1d12;
+        }
+
+        /* ---------- Hero ---------- */
+        .contacto-hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 0 10px 6%;
+            overflow: hidden;
+        }
+
+        .hero-texto {
+            text-align: center;
+            position: relative;
+            color: var(--gj-cafe);
+        }
+
+        .hero-texto h2 {
+            color: var(--gj-rojo);
+            font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin: 0 0 14px;
+        }
+
+        .hero-texto p {
+            font-size: 1.15rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Hamburguesa recortada sobre la mancha roja */
+        .hero-imagen {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 0;
+        }
+
+        /* Mancha ovalada que se sale por el borde derecho */
+        .hero-imagen::before {
+            content: "";
+            position: absolute;
+            right: -14%;
+            bottom: 10%;
+            width: 92%;
+            height: 58%;
+            background-color: var(--gj-rojo);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-imagen img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
+        }
+
+        .salpicadura-burger {
+            position: absolute;
+            top: 0;
+            right: 8%;
+            width: 56px;
+            fill: var(--gj-rojo);
+            transform: scaleX(-1) rotate(-20deg);
+            z-index: 2;
+        }
+
+        /* ---------- Salpicaduras decorativas ---------- */
+        .salpicadura {
+            position: absolute;
+            width: 38px;
+            fill: var(--gj-naranja);
+        }
+
+        .salpicadura.izq { left: -8px; top: 40%; }
+        .salpicadura.der { right: -8px; top: 40%; transform: scaleX(-1); }
+
+        /* ---------- Tarjetas ---------- */
+        .datos-contacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            padding: 24px 6% 10px;
+        }
+
+        .tarjeta-contacto {
+            border: 2px solid var(--gj-naranja);
+            border-radius: 24px;
+            padding: 20px 18px 24px;
+            background-color: var(--gj-crema-clara);
+            box-shadow: 0 5px 12px rgba(245, 42, 0, 0.12);
+            text-align: center;
+            color: var(--gj-cafe);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tarjeta-contacto .icono {
+            width: 62px;
+            height: 62px;
+            margin-bottom: 6px;
+        }
+
+        .tarjeta-contacto h3 {
+            color: var(--gj-rojo);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .tarjeta-contacto p {
+            line-height: 1.45;
+            margin: 0 0 12px;
+            font-size: 1rem;
+        }
+
+        .tarjeta-contacto hr {
+            width: 80%;
+            border: 0;
+            border-top: 2px solid var(--gj-rojo);
+            margin: 4px 0 12px;
+        }
+
+        .boton-contacto {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--gj-rojo);
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-top: auto;
+            transition: background-color 0.2s;
+        }
+
+        .boton-contacto svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+
+        .boton-contacto:hover,
+        .boton-contacto:focus-visible {
+            background-color: var(--gj-rojo-oscuro);
+        }
+
+        /* ---------- Instagram ---------- */
+        .redes-sociales {
+            position: relative;
+            text-align: center;
+            padding: 28px 6% 40px;
+        }
+
+        .redes-sociales h3 {
+            color: var(--gj-rojo);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .instagram-link .logo-ig {
+            width: 48px;
+            height: 48px;
+        }
+
+        .instagram-link .usuario {
+            border: 2px solid var(--gj-rojo);
+            border-radius: 40px;
+            padding: 8px 26px;
+            color: var(--gj-rojo);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .instagram-link:hover .usuario,
+        .instagram-link:focus-visible .usuario {
+            background-color: var(--gj-rojo);
+            color: #fff;
+        }
+
+        .redes-sociales .salpicadura { top: 30%; width: 50px; fill: var(--gj-rojo); }
+        .redes-sociales .salpicadura.izq { left: 24%; }
+        .redes-sociales .salpicadura.der { right: 24%; }
+
+        /* ---------- Celular ---------- */
+        @media (max-width: 800px) {
+            .contacto-hero {
+                grid-template-columns: 1fr;
+                padding: 24px 6% 10px;
+            }
+
+            .hero-imagen img { max-width: 300px; }
+            .salpicadura.izq, .salpicadura.der { display: none; }
+            .redes-sociales .salpicadura { display: none; }
+            .instagram-link .usuario { font-size: 1.05rem; padding: 7px 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Salpicadura reutilizable (decoración) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="salpicadura" viewBox="0 0 60 60">
+            <path d="M4 14c10 0 22 6 26 16-12 0-24-4-26-16z"/>
+            <path d="M14 36c10-2 20 2 28 10-10 4-24 2-28-10z"/>
+            <path d="M32 4c8 6 12 16 8 26-8-6-12-16-8-26z"/>
+        </symbol>
+    </svg>
+
+    <header>
+        <img src="../imagenes/logo.png" alt="Logo de El Garaje" class="logo">
+
+        <h1>El Garaje</h1>
+
+        <p class="eslogan">Hamburguesas y papas · Est. 2020</p>
+
+        <nav>
+            <a href="../index.html">Inicio</a>
+            <a href="menu.html">Menú</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Encabezado de la página -->
+        <section class="contacto-hero">
+
+            <div class="hero-texto">
+                <svg class="salpicadura izq" aria-hidden="true"><use href="#salpicadura"/></svg>
+                <svg class="salpicadura der" aria-hidden="true"><use href="#salpicadura"/></svg>
+
+                <h2>¡Ponte en contacto con nosotros!</h2>
+
+                <p>
+                    ¿Se te antojó una hamburguesa?<br>
+                    En El Garaje estamos listos para atenderte.
+                </p>
+            </div>
+
+            <div class="hero-imagen">
+                <svg class="salpicadura-burger" aria-hidden="true"><use href="#salpicadura"/></svg>
+                <img src="../imagenes/hamburguesa.png" alt="Hamburguesa doble con queso de El Garaje">
+            </div>
+
+        </section>
+
+        <!-- Tarjetas de contacto -->
+        <section class="datos-contacto">
+
+            <!-- WhatsApp -->
+            <article class="tarjeta-contacto">
+
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="#25d366"/>
+                    <path fill="#fff" transform="translate(4.2 4.2) scale(0.65)"
+                          d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/>
+                </svg>
+
+                <h3>WhatsApp y pedidos</h3>
+
+                <p>
+                    Haz tu pedido por WhatsApp y disfruta
+                    nuestras hamburguesas artesanales.
+                </p>
+
+                <a class="boton-contacto"
+                   href="https://wa.me/573016421482"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    Hacer mi pedido
+                </a>
+
+            </article>
+
+            <!-- Horarios -->
+            <article class="tarjeta-contacto">
+
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"
+                     fill="none" stroke="#f52a00" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2.5"/>
+                </svg>
+
+                <h3>Nuestros horarios</h3>
+
+                <p>
+                    <strong>Jueves, domingos y festivos:</strong><br>
+                    6:00 p. m. - 11:00 p. m.
+                </p>
+
+                <hr>
+
+                <p>
+                    <strong>Viernes y sábados:</strong><br>
+                    6:00 p. m. - 11:30 p. m.
+                </p>
+
+            </article>
+
+            <!-- Ubicación -->
+            <article class="tarjeta-contacto">
+
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#f52a00"
+                          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/>
+                </svg>
+
+                <h3>Nuestra ubicación</h3>
+
+                <p>
+                    Cra. 49 #72-27<br>
+                    Medellín, Colombia.
+                </p>
+
+                <a class="boton-contacto"
+                   href="https://www.google.com/maps/search/?api=1&query=Cra.+49+%2372-27+Medellin"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5a.5.5 0 00.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5a.5.5 0 00-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/>
+                    </svg>
+                    Cómo llegar
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- Instagram -->
+        <section class="redes-sociales">
+
+            <svg class="salpicadura izq" aria-hidden="true"><use href="#salpicadura"/></svg>
+            <svg class="salpicadura der" aria-hidden="true"><use href="#salpicadura"/></svg>
+
+            <h3>¡Síguenos en Instagram!</h3>
+
+            <a class="instagram-link"
+               href="https://www.instagram.com/elgaraje20_/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <svg class="logo-ig" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#feda75"/>
+                            <stop offset="0.35" stop-color="#fa7e1e"/>
+                            <stop offset="0.65" stop-color="#d62976"/>
+                            <stop offset="1" stop-color="#4f5bd5"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="24" height="24" rx="6" fill="url(#ig)"/>
+                    <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/>
+                    <circle cx="16.3" cy="7.7" r="1" fill="#fff"/>
+                </svg>
+
+                <span class="usuario">@elgaraje20_</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>El Garaje · Proyecto final · Formación en GitHub</p>
+    </footer>
+
+</body>
+</html>
